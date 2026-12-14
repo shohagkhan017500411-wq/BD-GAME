@@ -472,10 +472,27 @@ function popup(title,description){
 }
 
 document.querySelectorAll('[data-name]').forEach(btn=>{
- btn.onclick=()=>{
-  popup(btn.dataset.name,'This feature will be added soon!');
- };
+  btn.onclick=()=>{
+    const choice=document.getElementById('character-choice');
+    choice.style.display=btn.dataset.name==='CHARACTER'?'flex':'none';
+
+    if(btn.dataset.name==='CHARACTER'){
+      popup('CHOOSE CHARACTER','Select your soldier');
+    } else {
+      popup(btn.dataset.name,'This feature will be added soon!');
+    }
+  };
 });
+
+document.getElementById('choose-male').onclick=()=>{
+  makeCharacter('male');
+  document.getElementById('notice').style.display='none';
+};
+
+document.getElementById('choose-female').onclick=()=>{
+  makeCharacter('female');
+  document.getElementById('notice').style.display='none';
+};
 
 document.getElementById('close').onclick=()=>{
  document.getElementById('notice').style.display='none';
