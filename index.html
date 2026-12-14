@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BD GAME</title>
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#080d18">
+<meta name="theme-color" content="#101a24">
 
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
@@ -14,183 +14,117 @@
 
 <style>
 *{box-sizing:border-box}
-
 html,body{
- margin:0;
- width:100%;
- height:100%;
- overflow:hidden;
- background:#07131b;
- color:white;
- font-family:Arial,sans-serif;
+ margin:0;width:100%;height:100%;overflow:hidden;
+ background:#101a24;color:white;font-family:Arial,sans-serif;
 }
-
 #game-screen{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- overflow:hidden;
- background:#07131b;
+ position:fixed;inset:0;width:100%;height:100%;
+ overflow:hidden;background:#152b36;
 }
-
-#scene{
- position:absolute;
- inset:0;
-}
-
+#scene{position:absolute;inset:0}
 canvas{display:block}
 
+/* Top bar */
 .top{
- position:absolute;
- top:0;
- left:0;
- width:100%;
- padding:15px;
- display:flex;
- justify-content:space-between;
- z-index:3;
- background:linear-gradient(#000b,transparent);
+ position:absolute;top:0;left:0;width:100%;height:65px;
+ padding:9px 15px;display:flex;align-items:center;
+ justify-content:space-between;z-index:5;
+ background:linear-gradient(#07111beF,transparent);
+}
+.logo{font-size:23px;font-weight:1000;color:#ffd34e;
+ text-shadow:0 2px 5px #000}
+.uid{font-size:11px;color:#fff;margin-top:4px}
+.resources{display:flex;gap:8px;align-items:center}
+.resource{
+ background:#101b29df;border:1px solid #c99b3c;
+ border-radius:5px;padding:7px 12px;
+ font-size:13px;font-weight:bold;
 }
 
-.logo{
- font-size:23px;
- font-weight:900;
- color:#ffca42;
+/* Side menus */
+.side{
+ position:absolute;top:48%;transform:translateY(-50%);
+ z-index:5;display:flex;flex-direction:column;gap:9px;
 }
-
-.profile{
- font-size:12px;
- color:#ddd;
- margin-top:5px;
+.left{left:9px}
+.right{right:9px}
+.menu-btn{
+ width:77px;height:57px;border:1px solid #d7aa4b;
+ border-radius:5px;background:linear-gradient(135deg,#182c3beF,#091725eF);
+ color:#fff;font-size:10px;font-weight:bold;
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:3px;
+ box-shadow:0 3px 10px #0008;
 }
+.menu-btn span{font-size:22px}
+.menu-btn:active{background:#b78325}
 
-.coins{
- background:#172b39;
- border:1px solid #d5a83d;
- border-radius:20px;
- padding:10px;
+/* Event banner */
+.event{
+ position:absolute;top:82px;left:12px;z-index:4;
+ background:#091725d9;border-left:3px solid #ffc342;
+ padding:8px 12px;font-size:11px;
 }
+.event strong{color:#ffd04d}
 
-.menu{
- position:absolute;
- top:45%;
- transform:translateY(-50%);
- z-index:3;
- display:flex;
- flex-direction:column;
- gap:22px;
-}
-
-.left{left:12px}
-.right{right:12px}
-
-.option{
- width:90px;
- height:78px;
- background:#0c2335df;
- border:1px solid #d6a83e;
- border-radius:12px;
- color:white;
- font-weight:bold;
- font-size:12px;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:6px;
-}
-
-.option b{font-size:26px}
-
+/* Bottom area */
 .bottom{
- position:absolute;
- bottom:0;
- width:100%;
- padding:12px 12px 22px;
- z-index:3;
- background:linear-gradient(transparent,#06101df5);
+ position:absolute;bottom:0;left:0;width:100%;
+ z-index:5;padding:9px 14px 13px;
+ display:flex;align-items:flex-end;justify-content:space-between;
+ background:linear-gradient(transparent,#06101df2);
 }
-
-.modes{
- display:flex;
- justify-content:center;
- gap:9px;
- margin-bottom:12px;
-}
-
+.bottom-left{display:flex;flex-direction:column;gap:8px}
+.mode-label{font-size:10px;color:#ffd45a;font-weight:bold}
+.modes{display:flex;gap:6px}
 .mode{
- background:#142b3b;
- color:white;
- border:1px solid #75808b;
- border-radius:8px;
- padding:10px 20px;
- font-weight:bold;
+ border:1px solid #9b9b9b;background:#172c3c;
+ color:white;border-radius:4px;padding:9px 15px;
+ font-weight:bold;font-size:12px;
 }
-
-.mode.active{
- background:#e9ad2b;
- color:#111;
- border-color:#ffda70;
-}
-
+.mode.active{background:#e9b02d;color:#111;border-color:#ffe08a}
+.map-name{font-size:10px;color:#ddd}
 .start{
- width:100%;
- max-width:400px;
- display:block;
- margin:auto;
- padding:16px;
- border:0;
- border-radius:9px;
- background:linear-gradient(90deg,#e8a51e,#ffe16c);
- font-size:20px;
- font-weight:900;
+ width:190px;padding:14px 10px;
+ border:2px solid #ffe08b;border-radius:5px;
+ background:linear-gradient(#ffe27b,#e69a18);
+ color:#15100a;font-size:19px;font-weight:1000;
+ box-shadow:0 3px 15px #0009;
 }
+.start:active{transform:scale(.97)}
 
+/* Popup */
 #notice{
- position:absolute;
- display:none;
- z-index:8;
- top:50%;
- left:50%;
- transform:translate(-50%,-50%);
- width:85%;
- max-width:320px;
- padding:22px;
- text-align:center;
- background:#10283b;
- border:1px solid #e5b438;
- border-radius:14px;
+ display:none;position:absolute;z-index:10;
+ top:50%;left:50%;transform:translate(-50%,-50%);
+ width:80%;max-width:320px;padding:20px;
+ text-align:center;background:#102538;
+ border:2px solid #eab33d;border-radius:9px;
+ box-shadow:0 5px 30px #000b;
 }
-
+#notice h2{color:#ffd34e}
 #notice button{
- padding:10px 25px;
- background:#ffcb45;
- border:0;
- border-radius:8px;
+ border:0;border-radius:5px;background:#f4bd42;
+ padding:9px 28px;font-weight:bold;
 }
 
-/* Landscape layout */
+/* Landscape sizes */
 @media(orientation:landscape){
- .top{padding:8px 16px}
- .menu{top:48%;gap:10px}
- .option{width:76px;height:62px;font-size:10px}
- .option b{font-size:21px}
- .bottom{padding:6px 12px 10px}
- .modes{margin-bottom:6px}
- .mode{padding:7px 18px}
- .start{max-width:330px;padding:11px;font-size:17px}
+ .top{height:58px;padding:7px 14px}
+ .side{gap:7px}
+ .menu-btn{width:70px;height:51px}
+ .event{top:68px}
+ .bottom{padding:7px 13px 10px}
+ .start{width:175px;padding:11px;font-size:17px}
+ .mode{padding:8px 13px}
 }
 
-/* Rotate the complete game view on portrait screens */
+/* Rotate game view on portrait phones */
 @media(orientation:portrait){
  #game-screen{
-  width:100vh;
-  height:100vw;
-  width:100dvh;
-  height:100vw;
-  left:100vw;
-  top:0;
+  width:100dvh;height:100vw;
+  left:100vw;top:0;
   transform:rotate(90deg);
   transform-origin:top left;
  }
@@ -199,7 +133,6 @@ canvas{display:block}
 </head>
 
 <body>
-
 <div id="game-screen">
 
 <div id="scene"></div>
@@ -207,28 +140,61 @@ canvas{display:block}
 <div class="top">
  <div>
   <div class="logo">⚔ BD GAME</div>
-  <div class="profile">PLAYER • UID: 1000001</div>
+  <div class="uid">PLAYER ID: 1000001</div>
  </div>
- <div class="coins">🪙 5,000</div>
+ <div class="resources">
+  <div class="resource">🪙 5,000</div>
+  <div class="resource">💎 100</div>
+  <div class="resource">＋</div>
+ </div>
 </div>
 
-<div class="menu left">
- <button class="option" data-name="Character"><b>🧍</b>CHARACTER</button>
- <button class="option" data-name="Weapons"><b>🔫</b>WEAPONS</button>
+<div class="event">
+ <strong>⚡ BATTLE ROYALE</strong><br>
+ Welcome to BD Island
 </div>
 
-<div class="menu right">
- <button class="option" data-name="Inventory"><b>🎒</b>INVENTORY</button>
- <button class="option" data-name="Friends"><b>👥</b>FRIENDS</button>
+<div class="side left">
+ <button class="menu-btn" data-name="CHARACTER">
+  <span>🧍</span>CHARACTER
+ </button>
+ <button class="menu-btn" data-name="STORE">
+  <span>🛒</span>STORE
+ </button>
+ <button class="menu-btn" data-name="WEAPONS">
+  <span>🔫</span>WEAPONS
+ </button>
+ <button class="menu-btn" data-name="COLLECTION">
+  <span>🎒</span>COLLECTION
+ </button>
+</div>
+
+<div class="side right">
+ <button class="menu-btn" data-name="FRIENDS">
+  <span>👥</span>FRIENDS
+ </button>
+ <button class="menu-btn" data-name="EVENTS">
+  <span>🎁</span>EVENTS
+ </button>
+ <button class="menu-btn" data-name="MAIL">
+  <span>✉️</span>MAIL
+ </button>
+ <button class="menu-btn" data-name="RANK">
+  <span>🏆</span>RANK
+ </button>
 </div>
 
 <div class="bottom">
- <div class="modes">
-  <button class="mode active" data-mode="SOLO">SOLO</button>
-  <button class="mode" data-mode="DUO">DUO</button>
-  <button class="mode" data-mode="SQUAD">SQUAD</button>
+ <div class="bottom-left">
+  <div class="mode-label">SELECT GAME MODE</div>
+  <div class="modes">
+   <button class="mode active" data-mode="SOLO">SOLO</button>
+   <button class="mode" data-mode="DUO">DUO</button>
+   <button class="mode" data-mode="SQUAD">SQUAD</button>
+  </div>
+  <div class="map-name">🌴 BD ISLAND · CLASSIC</div>
  </div>
- <button class="start" id="start">START BATTLE ▶</button>
+ <button class="start" id="start">START ▶</button>
 </div>
 
 <div id="notice">
@@ -242,178 +208,231 @@ canvas{display:block}
 <script type="module">
 import * as THREE from 'three';
 
-/* Register service worker */
 if('serviceWorker' in navigator){
  window.addEventListener('load',()=>{
-  navigator.serviceWorker.register('/sw.js')
-   .catch(error=>console.log(error));
+  navigator.serviceWorker.register('/sw.js').catch(()=>{});
  });
 }
 
-/* Landscape game dimensions */
 const gameWidth=()=>Math.max(innerWidth,innerHeight);
 const gameHeight=()=>Math.min(innerWidth,innerHeight);
 
-const root=document.getElementById('scene');
-
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x101f29);
-scene.fog=new THREE.Fog(0x101f29,15,55);
+scene.background=new THREE.Color(0x8cc7df);
+scene.fog=new THREE.Fog(0x9ac9d3,25,75);
 
 const camera=new THREE.PerspectiveCamera(
- 45,
- gameWidth()/gameHeight(),
- .1,
- 100
+ 48,gameWidth()/gameHeight(),.1,150
 );
-
-camera.position.set(0,3.1,11);
-camera.lookAt(0,1.5,0);
+camera.position.set(0,3.6,11);
+camera.lookAt(0,1.4,0);
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(gameWidth(),gameHeight());
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;
-root.appendChild(renderer.domElement);
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.getElementById('scene').appendChild(renderer.domElement);
 
-/* Lighting */
-scene.add(new THREE.HemisphereLight(0xffffff,0x263d31,2));
+const mat=(color,roughness=.85)=>
+ new THREE.MeshStandardMaterial({color,roughness});
 
-const light=new THREE.DirectionalLight(0xffdfae,3);
-light.position.set(-5,9,7);
-light.castShadow=true;
-scene.add(light);
+scene.add(new THREE.HemisphereLight(0xe5f7ff,0x344b32,2.1));
 
-const fill=new THREE.PointLight(0x3c9bdb,25,20);
-fill.position.set(4,3,4);
+const sun=new THREE.DirectionalLight(0xffedcf,3);
+sun.position.set(-8,12,7);
+sun.castShadow=true;
+scene.add(sun);
+
+const fill=new THREE.DirectionalLight(0x8bcfff,1.2);
+fill.position.set(8,5,-6);
 scene.add(fill);
 
-const material=c=>new THREE.MeshStandardMaterial({color:c});
-
-/* Ground */
-const floor=new THREE.Mesh(
- new THREE.CircleGeometry(30,48),
- material(0x243b35)
+/* Island ground */
+const ground=new THREE.Mesh(
+ new THREE.CylinderGeometry(24,27,2,48),
+ mat(0x477a48)
 );
+ground.position.set(0,-1.1,-5);
+ground.receiveShadow=true;
+scene.add(ground);
 
-floor.rotation.x=-Math.PI/2;
-floor.position.y=-.08;
-scene.add(floor);
+/* Beach ring */
+const beach=new THREE.Mesh(
+ new THREE.CylinderGeometry(25,25,.15,48),
+ mat(0xd8c28a)
+);
+beach.position.set(0,-.15,-5);
+scene.add(beach);
 
-/* Background mountains */
-for(let i=0;i<12;i++){
- const m=new THREE.Mesh(
-  new THREE.ConeGeometry(
-   2+Math.random()*2,
-   4+Math.random()*3,
-   5
-  ),
-  material(0x253c39)
+/* Sea */
+const sea=new THREE.Mesh(
+ new THREE.PlaneGeometry(200,200),
+ new THREE.MeshStandardMaterial({
+  color:0x268eae,roughness:.35,metalness:.15
+ })
+);
+sea.rotation.x=-Math.PI/2;
+sea.position.set(0,-.3,-7);
+scene.add(sea);
+
+/* Mountains */
+for(let i=0;i<14;i++){
+ const mountain=new THREE.Mesh(
+  new THREE.ConeGeometry(2.5+Math.random()*3,5+Math.random()*4,6),
+  mat(i%2?0x54765b:0x3f6650)
  );
-
- m.position.set(
-  (Math.random()-.5)*25,
-  1,
-  -8-Math.random()*9
+ mountain.position.set(
+  (Math.random()-.5)*35,
+  1.1,
+  -12-Math.random()*13
  );
-
- scene.add(m);
+ mountain.rotation.y=Math.random();
+ scene.add(mountain);
 }
 
-/* Player character */
+/* Palm trees */
+function palm(x,z,size=1){
+ const tree=new THREE.Group();
+ const trunk=new THREE.Mesh(
+  new THREE.CylinderGeometry(.13,.22,2.8*size,8),
+  mat(0x79502e)
+ );
+ trunk.position.y=1.3*size;
+ trunk.rotation.z=-.12;
+ tree.add(trunk);
+
+ for(let i=0;i<7;i++){
+  const leaf=new THREE.Mesh(
+   new THREE.ConeGeometry(.25*size,2.1*size,5),
+   mat(i%2?0x176b38:0x238c48)
+  );
+  leaf.position.y=2.65*size;
+  leaf.rotation.z=Math.PI/2;
+  leaf.rotation.y=i*Math.PI*2/7;
+  leaf.rotation.x=.25;
+  tree.add(leaf);
+ }
+ tree.position.set(x,0,z);
+ scene.add(tree);
+}
+palm(-7,-3,1.1);
+palm(7,-4,1.2);
+palm(-10,-10,1.4);
+palm(10,-12,1.3);
+palm(4,-16,.9);
+
+/* Small buildings */
+function building(x,z,color){
+ const group=new THREE.Group();
+ const body=new THREE.Mesh(
+  new THREE.BoxGeometry(2.6,1.8,2.2),mat(color)
+ );
+ body.position.y=.9;
+ group.add(body);
+
+ const roof=new THREE.Mesh(
+  new THREE.ConeGeometry(2,1.2,4),
+  mat(0x783e2d)
+ );
+ roof.position.y=2.35;
+ roof.rotation.y=Math.PI/4;
+ group.add(roof);
+ group.position.set(x,0,z);
+ scene.add(group);
+}
+building(-5,-9,0xd9c39a);
+building(6,-13,0xc3b18c);
+
+/* Character platform */
+const platform=new THREE.Mesh(
+ new THREE.CylinderGeometry(1.25,1.4,.18,32),
+ mat(0xc49a43)
+);
+platform.position.y=-.05;
+scene.add(platform);
+
 const player=new THREE.Group();
 scene.add(player);
 
 function part(geo,color,x,y,z){
- const m=new THREE.Mesh(geo,material(color));
- m.position.set(x,y,z);
- m.castShadow=true;
- player.add(m);
- return m;
+ const mesh=new THREE.Mesh(geo,mat(color));
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ player.add(mesh);
+ return mesh;
 }
 
-part(new THREE.CapsuleGeometry(.19,.65,5,10),0x202b38,-.23,.62,0);
-part(new THREE.CapsuleGeometry(.19,.65,5,10),0x202b38,.23,.62,0);
-part(new THREE.BoxGeometry(.42,.2,.55),0x111b24,-.23,.12,.13);
-part(new THREE.BoxGeometry(.42,.2,.55),0x111b24,.23,.12,.13);
-part(new THREE.BoxGeometry(.85,1.05,.45),0x164d70,0,1.52,0);
-part(new THREE.BoxGeometry(.92,.23,.51),0x293d4d,0,1.9,0);
-part(new THREE.CylinderGeometry(.13,.15,.2,12),0xb77c57,0,2.14,0);
+/* Character legs */
+part(new THREE.CapsuleGeometry(.19,.7,5,10),0x263445,-.23,.63,0);
+part(new THREE.CapsuleGeometry(.19,.7,5,10),0x263445,.23,.63,0);
+part(new THREE.BoxGeometry(.43,.2,.65),0x171d27,-.23,.12,.12);
+part(new THREE.BoxGeometry(.43,.2,.65),0x171d27,.23,.12,.12);
+
+/* Body and armor */
+part(new THREE.BoxGeometry(.9,1.08,.5),0x174d70,0,1.52,0);
+part(new THREE.BoxGeometry(1,.25,.55),0x263a4a,0,1.95,0);
+part(new THREE.BoxGeometry(.35,.7,.12),0x9d7839,0,1.48,.3);
+part(new THREE.BoxGeometry(.32,.35,.15),0x202b36,0,1.1,.3);
+
+/* Arms */
+part(new THREE.CapsuleGeometry(.15,.57,4,8),0xb77c57,-.58,1.48,0);
+part(new THREE.CapsuleGeometry(.15,.57,4,8),0xb77c57,.58,1.48,0);
+part(new THREE.SphereGeometry(.22,12,10),0x26394b,-.6,1.85,0);
+part(new THREE.SphereGeometry(.22,12,10),0x26394b,.6,1.85,0);
+
+/* Head and hair */
+part(new THREE.CylinderGeometry(.13,.15,.2,12),0xb77c57,0,2.15,0);
 part(new THREE.SphereGeometry(.34,20,16),0xd29a70,0,2.48,0);
-part(new THREE.SphereGeometry(.35,16,12,0,Math.PI*2,0,Math.PI/2),0x202020,0,2.67,-.03);
-part(new THREE.CapsuleGeometry(.14,.55,4,8),0xb77c57,-.57,1.48,0);
-part(new THREE.CapsuleGeometry(.14,.55,4,8),0xb77c57,.57,1.48,0);
-part(new THREE.SphereGeometry(.23,12,10),0x283c50,-.6,1.85,0);
-part(new THREE.SphereGeometry(.23,12,10),0x283c50,.6,1.85,0);
+part(new THREE.SphereGeometry(.35,16,12,0,Math.PI*2,0,Math.PI/2),0x202020,0,2.68,-.03);
 
-const gun=part(
- new THREE.BoxGeometry(.13,.13,.95),
- 0x171d25,
- .48,1.23,.38
-);
+/* Weapon */
+const gun=part(new THREE.BoxGeometry(.13,.13,1.1),0x171d25,.48,1.3,.42);
+gun.rotation.x=.12;
+part(new THREE.BoxGeometry(.16,.35,.18),0x292d33,.48,1.08,.2);
 
-gun.rotation.x=.15;
+player.position.set(0,0,0);
 
-part(new THREE.BoxGeometry(.5,.7,.2),0x343b42,0,1.5,-.34);
-
-const base=new THREE.Mesh(
- new THREE.CylinderGeometry(1.15,1.3,.14,32),
- material(0xc39531)
-);
-
-base.position.y=-.08;
-scene.add(base);
-
-/* Character rotation by touch */
+/* Touch rotation */
 let targetRotation=0;
 let dragging=false;
-let lastX=0;
-let lastY=0;
+let lastX=0,lastY=0;
 
 renderer.domElement.addEventListener('pointerdown',e=>{
  dragging=true;
  lastX=e.clientX;
  lastY=e.clientY;
 });
-
-window.addEventListener('pointerup',()=>{
- dragging=false;
-});
-
+window.addEventListener('pointerup',()=>dragging=false);
 window.addEventListener('pointermove',e=>{
  if(!dragging)return;
-
  const delta=innerHeight>innerWidth
-  ? e.clientY-lastY
-  : e.clientX-lastX;
-
+  ? e.clientY-lastY : e.clientX-lastX;
  targetRotation+=delta*.009;
-
  lastX=e.clientX;
  lastY=e.clientY;
 });
 
-/* Game modes */
+/* Game mode selection */
 document.querySelectorAll('[data-mode]').forEach(btn=>{
  btn.onclick=()=>{
-  document.querySelectorAll('[data-mode]').forEach(b=>{
-   b.classList.remove('active');
-  });
-
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
  };
 });
 
-/* Popup */
-function popup(title,desc){
+/* Menu popups */
+function popup(title,description){
  document.getElementById('title').textContent=title;
- document.getElementById('description').textContent=desc;
+ document.getElementById('description').textContent=description;
  document.getElementById('notice').style.display='block';
 }
 
 document.querySelectorAll('[data-name]').forEach(btn=>{
  btn.onclick=()=>{
-  popup(btn.dataset.name,'This feature is coming soon!');
+  popup(btn.dataset.name,'This feature will be added soon!');
  };
 });
 
@@ -423,11 +442,7 @@ document.getElementById('close').onclick=()=>{
 
 document.getElementById('start').onclick=()=>{
  const mode=document.querySelector('[data-mode].active').dataset.mode;
-
- popup(
-  'BATTLE ROYALE',
-  mode+' selected. Battle arena is coming in the next update!'
- );
+ popup('BATTLE ROYALE',mode+' selected. Battle Arena is coming soon!');
 };
 
 /* Animation */
@@ -435,25 +450,19 @@ const clock=new THREE.Clock();
 
 function animate(){
  requestAnimationFrame(animate);
-
  const t=clock.getElapsedTime();
-
- player.rotation.y=targetRotation+Math.sin(t*.6)*.06;
- player.position.y=Math.sin(t*1.8)*.035;
-
+ player.rotation.y=targetRotation+Math.sin(t*.5)*.035;
+ player.position.y=Math.sin(t*1.7)*.035;
  renderer.render(scene,camera);
 }
-
 animate();
 
 /* Resize */
 window.addEventListener('resize',()=>{
  camera.aspect=gameWidth()/gameHeight();
  camera.updateProjectionMatrix();
-
  renderer.setSize(gameWidth(),gameHeight());
 });
 </script>
-
 </body>
 </html>
