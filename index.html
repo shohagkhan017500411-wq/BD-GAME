@@ -255,7 +255,80 @@ const fill=new THREE.DirectionalLight(0x8bcfff,1.2);
 fill.position.set(8,5,-6);
 scene.add(fill);
 
+// ===== BD-GAME LOBBY ENVIRONMENT =====
+const lobbyStyle = document.createElement('style');
 
+lobbyStyle.textContent = `
+#scene .lobby-wall {
+  position: absolute;
+  top: 0;
+  width: 23%;
+  height: 75%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 38px,
+      rgba(0,0,0,.25) 39px 43px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #654331 0 45px,
+      #38271f 46px 49px
+    );
+  box-shadow: inset 0 0 35px #000;
+}
+
+#scene .lobby-wall.left {
+  left: 0;
+  clip-path: polygon(0 0,100% 12%,100% 100%,0 100%);
+}
+
+#scene .lobby-wall.right {
+  right: 0;
+  clip-path: polygon(0 12%,100% 0,100% 100%,0 100%);
+}
+
+#scene .lobby-ground {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 30%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      165deg,
+      #725039 0 8px,
+      #493326 9px 13px
+    );
+  clip-path: polygon(0 30%,100% 30%,100% 100%,0 100%);
+  box-shadow: inset 0 12px 25px #000;
+}
+
+#scene canvas {
+  position: relative;
+  z-index: 2;
+}
+`;
+
+document.head.appendChild(lobbyStyle);
+
+const lobby = document.getElementById('scene');
+
+const leftWall = document.createElement('div');
+leftWall.className = 'lobby-wall left';
+
+const rightWall = document.createElement('div');
+rightWall.className = 'lobby-wall right';
+
+const ground = document.createElement('div');
+ground.className = 'lobby-ground';
+
+lobby.append(leftWall, rightWall, ground);
+// ===== END LOBBY ENVIRONMENT =====
 /* Character platform */
 const platform=new THREE.Mesh(
  new THREE.CylinderGeometry(1.25,1.4,.18,32),
