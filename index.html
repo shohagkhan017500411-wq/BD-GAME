@@ -3,425 +3,213 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BD GAME - Battle Royale</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BD GAME Lobby</title>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+</script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
- background:#080d18;
- color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
-}
-
-.app{
- max-width:480px;
- margin:auto;
- min-height:100vh;
- background:linear-gradient(180deg,#101c32,#080d18);
- position:relative;
- overflow:hidden;
- padding-bottom:90px;
-}
-
-.topbar{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:18px 15px;
- background:#101a2c;
- border-bottom:1px solid #263c5b;
-}
-
-.logo{
- font-size:23px;
- font-weight:900;
- color:#ffbd42;
- letter-spacing:2px;
-}
-
-.profile{
- display:flex;
- align-items:center;
- gap:9px;
- font-size:12px;
-}
-
-.avatar{
- width:38px;
- height:38px;
- border-radius:50%;
- background:linear-gradient(135deg,#ffbd42,#f15b35);
- display:grid;
- place-items:center;
- font-size:20px;
-}
-
-.coins{
- background:#25334a;
- padding:9px 12px;
- border-radius:20px;
- color:#ffd36a;
-}
-
-.hero{
- margin:15px;
- height:340px;
- border-radius:18px;
- background:
- linear-gradient(180deg,transparent,#07101f),
- url("https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900")
- center/cover;
- border:1px solid #344d70;
- position:relative;
- display:flex;
- flex-direction:column;
- justify-content:flex-end;
- align-items:center;
- padding:20px;
- text-align:center;
-}
-
-.hero h1{
- font-size:27px;
- color:#ffca55;
- text-shadow:0 3px 10px black;
-}
-
-.hero p{
- color:#d4dced;
- margin:8px 0 15px;
- font-size:13px;
-}
-
-.section{
- padding:0 15px;
- margin-top:20px;
-}
-
-.section-title{
- font-size:16px;
- color:#ffc85c;
- margin-bottom:12px;
- font-weight:bold;
-}
-
-.modes{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
-}
-
-.mode{
- background:#17253b;
- border:1px solid #344b69;
- border-radius:12px;
- padding:16px 5px;
- text-align:center;
- cursor:pointer;
- font-weight:bold;
-}
-
-.mode span{
- display:block;
- font-size:25px;
- margin-bottom:7px;
-}
-
-.mode.active{
- border:2px solid #ffbd42;
- background:#3b2d1a;
- color:#ffcf66;
-}
-
-.map{
- display:flex;
- gap:10px;
- overflow-x:auto;
-}
-
-.map-card{
- min-width:125px;
- background:#17253b;
- padding:13px;
- border-radius:12px;
- border:1px solid #344b69;
- cursor:pointer;
- text-align:center;
-}
-
-.map-card.active{
- border:2px solid #ffbd42;
-}
-
-.map-card span{
- font-size:30px;
- display:block;
- margin-bottom:8px;
-}
-
-.start{
- width:100%;
- padding:17px;
- border:none;
- border-radius:12px;
- background:linear-gradient(90deg,#ffb52e,#ff6c32);
- color:#17100a;
- font-size:19px;
- font-weight:900;
- margin-top:20px;
- cursor:pointer;
- box-shadow:0 5px 20px #ff9e3030;
-}
-
-.start:active{transform:scale(.98)}
-
-.features{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:9px;
-}
-
-.feature{
- background:#17253b;
- border:1px solid #2d405d;
- border-radius:12px;
- padding:14px 3px;
- text-align:center;
- font-size:11px;
- cursor:pointer;
-}
-
-.feature span{
- display:block;
- font-size:23px;
- margin-bottom:8px;
-}
-
-.bottom{
- position:fixed;
- bottom:0;
- left:50%;
- transform:translateX(-50%);
- width:100%;
- max-width:480px;
- display:grid;
- grid-template-columns:repeat(5,1fr);
- background:#101a2c;
- border-top:1px solid #344b69;
- padding:12px 4px;
-}
-
-.bottom div{
- text-align:center;
- color:#aebbd0;
- font-size:10px;
- cursor:pointer;
-}
-
-.bottom span{
- display:block;
- font-size:21px;
- margin-bottom:5px;
-}
-
-.bottom .selected{color:#ffbd42}
-
-#message{
- position:fixed;
- top:45%;
- left:50%;
- transform:translate(-50%,-50%);
- background:#172b43;
- border:1px solid #ffbd42;
- padding:17px 22px;
- border-radius:12px;
- display:none;
- z-index:10;
- text-align:center;
- width:85%;
- max-width:350px;
-}
-
+*{box-sizing:border-box}
+body{margin:0;background:#07131b;color:white;font-family:Arial;overflow:hidden}
+#scene{position:fixed;inset:0}
+canvas{display:block}
+.top{position:absolute;top:0;left:0;width:100%;padding:15px;display:flex;justify-content:space-between;z-index:3;background:linear-gradient(#000b,transparent)}
+.logo{font-size:23px;font-weight:900;color:#ffca42}
+.profile{font-size:12px;color:#ddd;margin-top:5px}
+.coins{background:#172b39;border:1px solid #d5a83d;border-radius:20px;padding:10px}
+.menu{position:absolute;top:45%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:22px}
+.left{left:12px}
+.right{right:12px}
+.option{width:90px;height:78px;background:#0c2335df;border:1px solid #d6a83e;border-radius:12px;color:white;font-weight:bold;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.option b{font-size:26px}
+.option:active{background:#b6811c}
+.bottom{position:absolute;bottom:0;width:100%;padding:12px 12px 22px;z-index:3;background:linear-gradient(transparent,#06101df5)}
+.modes{display:flex;justify-content:center;gap:9px;margin-bottom:12px}
+.mode{background:#142b3b;color:white;border:1px solid #75808b;border-radius:8px;padding:10px 20px;font-weight:bold}
+.mode.active{background:#e9ad2b;color:#111;border-color:#ffda70}
+.start{width:100%;max-width:400px;display:block;margin:auto;padding:16px;border:0;border-radius:9px;background:linear-gradient(90deg,#e8a51e,#ffe16c);font-size:20px;font-weight:900}
+#notice{position:absolute;display:none;z-index:8;top:50%;left:50%;transform:translate(-50%,-50%);width:85%;max-width:320px;padding:22px;text-align:center;background:#10283b;border:1px solid #e5b438;border-radius:14px}
+#notice button{padding:10px 25px;background:#ffcb45;border:0;border-radius:8px}
+@media(max-height:600px){.menu{top:40%;gap:10px}.option{height:60px}.bottom{padding-bottom:10px}}
 </style>
 </head>
-
 <body>
+<div id="scene"></div>
 
-<div class="app">
-
- <header class="topbar">
-  <div class="logo">BD GAME</div>
-
-  <div class="coins">🪙 1,000</div>
-
-  <div class="profile">
-   <div class="avatar">👤</div>
-   <div>
-    <b>Player</b><br>
-    <small>UID: 1000001</small>
-   </div>
-  </div>
- </header>
-
- <section class="hero">
-  <h1>BATTLE ROYALE</h1>
-  <p>Prepare yourself. The battle begins!</p>
- </section>
-
- <section class="section">
-  <div class="section-title">SELECT GAME MODE</div>
-
-  <div class="modes">
-   <div class="mode active" onclick="selectMode(this,'SOLO')">
-    <span>👤</span>SOLO
-   </div>
-
-   <div class="mode" onclick="selectMode(this,'DUO')">
-    <span>👥</span>DUO
-   </div>
-
-   <div class="mode" onclick="selectMode(this,'SQUAD')">
-    <span>⚔️</span>SQUAD
-   </div>
-  </div>
- </section>
-
- <section class="section">
-  <div class="section-title">SELECT MAP</div>
-
-  <div class="map">
-   <div class="map-card active"
-    onclick="selectMap(this,'BD ISLAND')">
-    <span>🏝️</span>
-    BD ISLAND
-   </div>
-
-   <div class="map-card"
-    onclick="selectMap(this,'DESERT MAP')">
-    <span>🏜️</span>
-    DESERT MAP
-   </div>
-
-   <div class="map-card"
-    onclick="selectMap(this,'SNOW MAP')">
-    <span>❄️</span>
-    SNOW MAP
-   </div>
-  </div>
-
-  <button class="start" onclick="startBattle()">
-   ⚔ START BATTLE
-  </button>
- </section>
-
- <section class="section">
-  <div class="section-title">GAME FEATURES</div>
-
-  <div class="features">
-   <div class="feature" onclick="show('Character')">
-    <span>🧍</span>Character
-   </div>
-
-   <div class="feature" onclick="show('Weapons')">
-    <span>🔫</span>Weapons
-   </div>
-
-   <div class="feature" onclick="show('Inventory')">
-    <span>🎒</span>Inventory
-   </div>
-
-   <div class="feature" onclick="show('Friends')">
-    <span>👥</span>Friends
-   </div>
-
-   <div class="feature" onclick="show('Rank')">
-    <span>🏆</span>Rank
-   </div>
-
-   <div class="feature" onclick="show('Shop')">
-    <span>🛒</span>Shop
-   </div>
-
-   <div class="feature" onclick="show('Team')">
-    <span>⚔️</span>Team
-   </div>
-
-   <div class="feature" onclick="show('Settings')">
-    <span>⚙️</span>Settings
-   </div>
-  </div>
- </section>
-
- <nav class="bottom">
-  <div class="selected" onclick="show('Home')">
-   <span>🏠</span>Home
-  </div>
-  <div onclick="show('Profile')">
-   <span>👤</span>Profile
-  </div>
-  <div onclick="show('Team')">
-   <span>👥</span>Team
-  </div>
-  <div onclick="show('Ranking')">
-   <span>🏆</span>Rank
-  </div>
-  <div onclick="show('Settings')">
-   <span>⚙️</span>Settings
-  </div>
- </nav>
-
+<div class="top">
+ <div><div class="logo">⚔ BD GAME</div><div class="profile">PLAYER • UID: 1000001</div></div>
+ <div class="coins">🪙 5,000</div>
 </div>
 
-<div id="message">
- <div id="messageText"></div>
- <br>
- <button onclick="closeMessage()"
- style="padding:9px 20px;border:0;border-radius:8px;background:#ffbd42;font-weight:bold">
- OK
- </button>
+<div class="menu left">
+ <button class="option" data-name="Character"><b>🧍</b>CHARACTER</button>
+ <button class="option" data-name="Weapons"><b>🔫</b>WEAPONS</button>
 </div>
 
-<script>
-let selectedMode="SOLO";
-let selectedMap="BD ISLAND";
+<div class="menu right">
+ <button class="option" data-name="Inventory"><b>🎒</b>INVENTORY</button>
+ <button class="option" data-name="Friends"><b>👥</b>FRIENDS</button>
+</div>
 
-function selectMode(element,mode){
- document.querySelectorAll(".mode")
- .forEach(x=>x.classList.remove("active"));
+<div class="bottom">
+ <div class="modes">
+  <button class="mode active" data-mode="SOLO">SOLO</button>
+  <button class="mode" data-mode="DUO">DUO</button>
+  <button class="mode" data-mode="SQUAD">SQUAD</button>
+ </div>
+ <button class="start" id="start">START BATTLE ▶</button>
+</div>
 
- element.classList.add("active");
- selectedMode=mode;
+<div id="notice">
+ <h2 id="title">BD GAME</h2>
+ <p id="description">Coming soon!</p>
+ <button onclick="document.getElementById('notice').style.display='none'">OK</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+const root=document.getElementById('scene');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x101f29);
+scene.fog=new THREE.Fog(0x101f29,15,55);
+
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);
+camera.position.set(0,3.1,11);
+camera.lookAt(0,1.5,0);
+
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;
+root.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x263d31,2));
+const light=new THREE.DirectionalLight(0xffdfae,3);
+light.position.set(-5,9,7);
+light.castShadow=true;
+scene.add(light);
+
+const fill=new THREE.PointLight(0x3c9bdb,25,20);
+fill.position.set(4,3,4);
+scene.add(fill);
+
+const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
+const floor=new THREE.Mesh(new THREE.CircleGeometry(30,48),material(0x243b35));
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.08;
+floor.receiveShadow=true;
+scene.add(floor);
+
+// Background mountains
+for(let i=0;i<12;i++){
+ const m=new THREE.Mesh(new THREE.ConeGeometry(2+Math.random()*2,4+Math.random()*3,5),material(0x253c39));
+ m.position.set((Math.random()-.5)*25,1,-8-Math.random()*9);
+ scene.add(m);
 }
 
-function selectMap(element,map){
- document.querySelectorAll(".map-card")
- .forEach(x=>x.classList.remove("active"));
+// Character group
+const player=new THREE.Group();
+scene.add(player);
 
- element.classList.add("active");
- selectedMap=map;
+function part(geo,color,x,y,z){
+ const m=new THREE.Mesh(geo,material(color));
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ player.add(m);
+ return m;
 }
 
-function show(name){
- document.getElementById("messageText").innerText=
- name+" section selected!";
- document.getElementById("message").style.display="block";
+// Legs
+part(new THREE.CapsuleGeometry(.19,.65,5,10),0x202b38,-.23,.62,0);
+part(new THREE.CapsuleGeometry(.19,.65,5,10),0x202b38,.23,.62,0);
+
+// Boots
+part(new THREE.BoxGeometry(.42,.2,.55),0x111b24,-.23,.12,.13);
+part(new THREE.BoxGeometry(.42,.2,.55),0x111b24,.23,.12,.13);
+
+// Body
+part(new THREE.BoxGeometry(.85,1.05,.45),0x164d70,0,1.52,0);
+part(new THREE.BoxGeometry(.92,.23,.51),0x293d4d,0,1.9,0);
+
+// Neck and head
+part(new THREE.CylinderGeometry(.13,.15,.2,12),0xb77c57,0,2.14,0);
+part(new THREE.SphereGeometry(.34,20,16),0xd29a70,0,2.48,0);
+
+// Hair
+part(new THREE.SphereGeometry(.35,16,12,0,Math.PI*2,0,Math.PI/2),0x202020,0,2.67,-.03);
+
+// Arms
+const leftArm=part(new THREE.CapsuleGeometry(.14,.55,4,8),0xb77c57,-.57,1.48,0);
+const rightArm=part(new THREE.CapsuleGeometry(.14,.55,4,8),0xb77c57,.57,1.48,0);
+
+// Shoulder pads
+part(new THREE.SphereGeometry(.23,12,10),0x283c50,-.6,1.85,0);
+part(new THREE.SphereGeometry(.23,12,10),0x283c50,.6,1.85,0);
+
+// Gun
+const gun=part(new THREE.BoxGeometry(.13,.13,.95),0x171d25,.48,1.23,.38);
+gun.rotation.x=.15;
+
+// Back accessory
+part(new THREE.BoxGeometry(.5,.7,.2),0x343b42,0,1.5,-.34);
+
+// Character platform
+const base=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.3,.14,32),material(0xc39531));
+base.position.y=-.08;
+scene.add(base);
+
+let targetRotation=0;
+let dragging=false,lastX=0;
+
+renderer.domElement.addEventListener('pointerdown',e=>{
+ dragging=true;lastX=e.clientX;
+});
+window.addEventListener('pointerup',()=>dragging=false);
+window.addEventListener('pointermove',e=>{
+ if(!dragging)return;
+ targetRotation+=(e.clientX-lastX)*.009;
+ lastX=e.clientX;
+});
+
+document.querySelectorAll('[data-mode]').forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+ };
+});
+
+function popup(title,desc){
+ document.getElementById('title').textContent=title;
+ document.getElementById('description').textContent=desc;
+ document.getElementById('notice').style.display='block';
 }
 
-function startBattle(){
- document.getElementById("messageText").innerText=
- "Mode: "+selectedMode+
- "\nMap: "+selectedMap+
- "\n\nBattle system will be connected in the next update.";
- document.getElementById("message").style.display="block";
-}
+document.querySelectorAll('[data-name]').forEach(btn=>{
+ btn.onclick=()=>popup(btn.dataset.name,'This feature is coming soon!');
+});
 
-function closeMessage(){
- document.getElementById("message").style.display="none";
+document.getElementById('start').onclick=()=>{
+ const mode=document.querySelector('[data-mode].active').dataset.mode;
+ popup('BATTLE ROYALE',mode+' selected. Battle arena is coming in the next update!');
+};
+
+const clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);
+ const t=clock.getElapsedTime();
+ player.rotation.y=targetRotation+Math.sin(t*.6)*.06;
+ player.position.y=Math.sin(t*1.8)*.035;
+ camera.lookAt(0,1.5,0);
+ renderer.render(scene,camera);
 }
+animate();
+
+window.addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
 </script>
-
 </body>
 </html>
