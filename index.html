@@ -375,51 +375,59 @@ lobby.append(leftWall,rightWall);
 const player=new THREE.Group();
 scene.add(player);
 
-function part(geo,color,x,y,z){
- const mesh=new THREE.Mesh(geo,mat(color));
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- mesh.receiveShadow=true;
- player.add(mesh);
- return mesh;
+/* MALE AND FEMALE CHARACTER SELECTOR */
+const player = new THREE.Group();
+scene.add(player);
+
+let currentCharacter = 'male';
+
+function makeCharacter(type) {
+  while (player.children.length) {
+    player.remove(player.children[0]);
+  }
+
+  const female = type === 'female';
+
+  function part(geo, color, x, y, z) {
+    const mesh = new THREE.Mesh(
+      geo,
+      new THREE.MeshStandardMaterial({ color, roughness: 0.8 })
+    );
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    player.add(mesh);
+    return mesh;
+  }
+
+  const legWidth = female ? 0.17 : 0.19;
+
+  part(new THREE.CapsuleGeometry(legWidth, 0.7, 5, 10), 0x263445, -0.21, 0.63, 0);
+  part(new THREE.CapsuleGeometry(legWidth, 0.7, 5, 10), 0x263445, 0.21, 0.63, 0);
+
+  part(new THREE.BoxGeometry(0.42, 0.2, 0.65), 0x171d27, -0.21, 0.12, 0.12);
+  part(new THREE.BoxGeometry(0.42, 0.2, 0.65), 0x171d27, 0.21, 0.12, 0.12);
+
+  part(new THREE.BoxGeometry(female ? 0.76 : 0.9, 1.08, 0.5), female ? 0x713b65 : 0x174d70, 0, 1.52, 0);
+  part(new THREE.BoxGeometry(0.9, 0.25, 0.55), 0x263a4a, 0, 1.95, 0);
+  part(new THREE.BoxGeometry(0.32, 0.7, 0.12), 0x9d7839, 0, 1.48, 0.3);
+
+  part(new THREE.CapsuleGeometry(0.14, 0.57, 4, 8), 0xb77c57, -0.55, 1.48, 0);
+  part(new THREE.CapsuleGeometry(0.14, 0.57, 4, 8), 0xb77c57, 0.55, 1.48, 0);
+
+  part(new THREE.SphereGeometry(0.22, 12, 10), 0x26394b, -0.57, 1.85, 0);
+  part(new THREE.SphereGeometry(0.22, 12, 10), 0x26394b, 0.57, 1.85, 0);
+
+  part(new THREE.CylinderGeometry(0.13, 0.15, 0.2, 12), 0xb77c57, 0, 2.15, 0);
+  part(new THREE.SphereGeometry(0.32, 20, 16), 0xd29a70, 0, 2.48, 0);
+  part(new THREE.SphereGeometry(0.34, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), 0x202020, 0, 2.68, -0.03);
+
+  part(new THREE.BoxGeometry(0.13, 0.13, 1.1), 0x171d25, 0.48, 1.3, 0.42);
+
+  player.position.set(0, 0, 0);
 }
 
-/* Character legs */
-part(new THREE.CapsuleGeometry(.19,.7,5,10),0x263445,-.23,.63,0);
-part(new THREE.CapsuleGeometry(.19,.7,5,10),0x263445,.23,.63,0);
-
-part(new THREE.BoxGeometry(.43,.2,.65),0x171d27,-.23,.12,.12);
-part(new THREE.BoxGeometry(.43,.2,.65),0x171d27,.23,.12,.12);
-
-/* Body and armor */
-part(new THREE.BoxGeometry(.9,1.08,.5),0x174d70,0,1.52,0);
-part(new THREE.BoxGeometry(1,.25,.55),0x263a4a,0,1.95,0);
-part(new THREE.BoxGeometry(.35,.7,.12),0x9d7839,0,1.48,.3);
-part(new THREE.BoxGeometry(.32,.35,.15),0x202b36,0,1.1,.3);
-
-/* Arms */
-part(new THREE.CapsuleGeometry(.15,.57,4,8),0xb77c57,-.58,1.48,0);
-part(new THREE.CapsuleGeometry(.15,.57,4,8),0xb77c57,.58,1.48,0);
-
-part(new THREE.SphereGeometry(.22,12,10),0x26394b,-.6,1.85,0);
-part(new THREE.SphereGeometry(.22,12,10),0x26394b,.6,1.85,0);
-
-/* Head and hair */
-part(new THREE.CylinderGeometry(.13,.15,.2,12),0xb77c57,0,2.15,0);
-part(new THREE.SphereGeometry(.34,20,16),0xd29a70,0,2.48,0);
-part(new THREE.SphereGeometry(.35,16,12,0,Math.PI*2,0,Math.PI/2),0x202020,0,2.68,-.03);
-
-/* Weapon */
-const gun=part(
- new THREE.BoxGeometry(.13,.13,1.1),
- 0x171d25,.48,1.3,.42
-);
-gun.rotation.x=.12;
-
-part(new THREE.BoxGeometry(.16,.35,.18),0x292d33,.48,1.08,.2);
-
-player.position.set(0,0,0);
-
+makeCharacter('male');
 /* Touch rotation */
 let targetRotation=0;
 let dragging=false;
