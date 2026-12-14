@@ -224,7 +224,7 @@ const gameWidth=()=>Math.max(innerWidth,innerHeight);
 const gameHeight=()=>Math.min(innerWidth,innerHeight);
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x8cc7df);
+scene.background=null;
 scene.fog=new THREE.Fog(0x9ac9d3,25,75);
 
 const camera=new THREE.PerspectiveCamera(
