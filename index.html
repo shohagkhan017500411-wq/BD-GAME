@@ -233,7 +233,7 @@ const camera=new THREE.PerspectiveCamera(
 camera.position.set(0,3.6,11);
 camera.lookAt(0,1.4,0);
 
-const renderer=new THREE.WebGLRenderer({antialias:true});
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setSize(gameWidth(),gameHeight());
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;
