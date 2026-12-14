@@ -14,58 +14,163 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07131b;color:white;font-family:Arial;overflow:hidden}
-#scene{position:fixed;inset:0}
+
+html,body{
+ margin:0;
+ width:100%;
+ height:100%;
+ overflow:hidden;
+ background:#07131b;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+#game-screen{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ overflow:hidden;
+ background:#07131b;
+}
+
+#scene{
+ position:absolute;
+ inset:0;
+}
+
 canvas{display:block}
 
 .top{
- position:absolute;top:0;left:0;width:100%;padding:15px;
- display:flex;justify-content:space-between;z-index:3;
- background:linear-gradient(#000b,transparent)
+ position:absolute;
+ top:0;
+ left:0;
+ width:100%;
+ padding:15px;
+ display:flex;
+ justify-content:space-between;
+ z-index:3;
+ background:linear-gradient(#000b,transparent);
 }
-.logo{font-size:23px;font-weight:900;color:#ffca42}
-.profile{font-size:12px;color:#ddd;margin-top:5px}
-.coins{background:#172b39;border:1px solid #d5a83d;border-radius:20px;padding:10px}
+
+.logo{
+ font-size:23px;
+ font-weight:900;
+ color:#ffca42;
+}
+
+.profile{
+ font-size:12px;
+ color:#ddd;
+ margin-top:5px;
+}
+
+.coins{
+ background:#172b39;
+ border:1px solid #d5a83d;
+ border-radius:20px;
+ padding:10px;
+}
 
 .menu{
- position:absolute;top:45%;transform:translateY(-50%);
- z-index:3;display:flex;flex-direction:column;gap:22px
+ position:absolute;
+ top:45%;
+ transform:translateY(-50%);
+ z-index:3;
+ display:flex;
+ flex-direction:column;
+ gap:22px;
 }
+
 .left{left:12px}
 .right{right:12px}
+
 .option{
- width:90px;height:78px;background:#0c2335df;
- border:1px solid #d6a83e;border-radius:12px;
- color:white;font-weight:bold;font-size:12px;
- display:flex;flex-direction:column;align-items:center;
- justify-content:center;gap:6px
+ width:90px;
+ height:78px;
+ background:#0c2335df;
+ border:1px solid #d6a83e;
+ border-radius:12px;
+ color:white;
+ font-weight:bold;
+ font-size:12px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
 }
+
 .option b{font-size:26px}
 
 .bottom{
- position:absolute;bottom:0;width:100%;padding:12px 12px 22px;
- z-index:3;background:linear-gradient(transparent,#06101df5)
+ position:absolute;
+ bottom:0;
+ width:100%;
+ padding:12px 12px 22px;
+ z-index:3;
+ background:linear-gradient(transparent,#06101df5);
 }
-.modes{display:flex;justify-content:center;gap:9px;margin-bottom:12px}
-.mode{
- background:#142b3b;color:white;border:1px solid #75808b;
- border-radius:8px;padding:10px 20px;font-weight:bold
-}
-.mode.active{background:#e9ad2b;color:#111;border-color:#ffda70}
-.start{
- width:100%;max-width:400px;display:block;margin:auto;
- padding:16px;border:0;border-radius:9px;
- background:linear-gradient(90deg,#e8a51e,#ffe16c);
- font-size:20px;font-weight:900
-}
-#notice{
- position:absolute;display:none;z-index:8;top:50%;left:50%;
- transform:translate(-50%,-50%);width:85%;max-width:320px;
- padding:22px;text-align:center;background:#10283b;
- border:1px solid #e5b438;border-radius:14px
-}
-#notice button{padding:10px 25px;background:#ffcb45;border:0;border-radius:8px}
 
+.modes{
+ display:flex;
+ justify-content:center;
+ gap:9px;
+ margin-bottom:12px;
+}
+
+.mode{
+ background:#142b3b;
+ color:white;
+ border:1px solid #75808b;
+ border-radius:8px;
+ padding:10px 20px;
+ font-weight:bold;
+}
+
+.mode.active{
+ background:#e9ad2b;
+ color:#111;
+ border-color:#ffda70;
+}
+
+.start{
+ width:100%;
+ max-width:400px;
+ display:block;
+ margin:auto;
+ padding:16px;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(90deg,#e8a51e,#ffe16c);
+ font-size:20px;
+ font-weight:900;
+}
+
+#notice{
+ position:absolute;
+ display:none;
+ z-index:8;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ width:85%;
+ max-width:320px;
+ padding:22px;
+ text-align:center;
+ background:#10283b;
+ border:1px solid #e5b438;
+ border-radius:14px;
+}
+
+#notice button{
+ padding:10px 25px;
+ background:#ffcb45;
+ border:0;
+ border-radius:8px;
+}
+
+/* Landscape layout */
 @media(orientation:landscape){
  .top{padding:8px 16px}
  .menu{top:48%;gap:10px}
@@ -76,10 +181,27 @@ canvas{display:block}
  .mode{padding:7px 18px}
  .start{max-width:330px;padding:11px;font-size:17px}
 }
+
+/* Rotate the complete game view on portrait screens */
+@media(orientation:portrait){
+ #game-screen{
+  width:100vh;
+  height:100vw;
+  width:100dvh;
+  height:100vw;
+  left:100vw;
+  top:0;
+  transform:rotate(90deg);
+  transform-origin:top left;
+ }
+}
 </style>
 </head>
 
 <body>
+
+<div id="game-screen">
+
 <div id="scene"></div>
 
 <div class="top">
@@ -115,24 +237,10 @@ canvas{display:block}
  <button id="close">OK</button>
 </div>
 
+</div>
+
 <script type="module">
 import * as THREE from 'three';
-
-/* Request landscape orientation in supported installed PWAs */
-async function requestLandscape(){
- try{
-  const isApp = window.matchMedia('(display-mode: standalone)').matches ||
-                window.navigator.standalone === true;
-
-  if(isApp && screen.orientation?.lock){
-   await screen.orientation.lock('landscape');
-  }
- }catch(error){
-  console.log('Landscape lock is not supported by this browser.');
- }
-}
-
-window.addEventListener('load',requestLandscape);
 
 /* Register service worker */
 if('serviceWorker' in navigator){
@@ -142,21 +250,33 @@ if('serviceWorker' in navigator){
  });
 }
 
+/* Landscape game dimensions */
+const gameWidth=()=>Math.max(innerWidth,innerHeight);
+const gameHeight=()=>Math.min(innerWidth,innerHeight);
+
 const root=document.getElementById('scene');
+
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x101f29);
 scene.fog=new THREE.Fog(0x101f29,15,55);
 
-const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);
+const camera=new THREE.PerspectiveCamera(
+ 45,
+ gameWidth()/gameHeight(),
+ .1,
+ 100
+);
+
 camera.position.set(0,3.1,11);
 camera.lookAt(0,1.5,0);
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth,innerHeight);
+renderer.setSize(gameWidth(),gameHeight());
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;
 root.appendChild(renderer.domElement);
 
+/* Lighting */
 scene.add(new THREE.HemisphereLight(0xffffff,0x263d31,2));
 
 const light=new THREE.DirectionalLight(0xffdfae,3);
@@ -170,9 +290,12 @@ scene.add(fill);
 
 const material=c=>new THREE.MeshStandardMaterial({color:c});
 
+/* Ground */
 const floor=new THREE.Mesh(
- new THREE.CircleGeometry(30,48),material(0x243b35)
+ new THREE.CircleGeometry(30,48),
+ material(0x243b35)
 );
+
 floor.rotation.x=-Math.PI/2;
 floor.position.y=-.08;
 scene.add(floor);
@@ -180,10 +303,20 @@ scene.add(floor);
 /* Background mountains */
 for(let i=0;i<12;i++){
  const m=new THREE.Mesh(
-  new THREE.ConeGeometry(2+Math.random()*2,4+Math.random()*3,5),
+  new THREE.ConeGeometry(
+   2+Math.random()*2,
+   4+Math.random()*3,
+   5
+  ),
   material(0x253c39)
  );
- m.position.set((Math.random()-.5)*25,1,-8-Math.random()*9);
+
+ m.position.set(
+  (Math.random()-.5)*25,
+  1,
+  -8-Math.random()*9
+ );
+
  scene.add(m);
 }
 
@@ -213,36 +346,65 @@ part(new THREE.CapsuleGeometry(.14,.55,4,8),0xb77c57,.57,1.48,0);
 part(new THREE.SphereGeometry(.23,12,10),0x283c50,-.6,1.85,0);
 part(new THREE.SphereGeometry(.23,12,10),0x283c50,.6,1.85,0);
 
-const gun=part(new THREE.BoxGeometry(.13,.13,.95),0x171d25,.48,1.23,.38);
+const gun=part(
+ new THREE.BoxGeometry(.13,.13,.95),
+ 0x171d25,
+ .48,1.23,.38
+);
+
 gun.rotation.x=.15;
+
 part(new THREE.BoxGeometry(.5,.7,.2),0x343b42,0,1.5,-.34);
 
 const base=new THREE.Mesh(
- new THREE.CylinderGeometry(1.15,1.3,.14,32),material(0xc39531)
+ new THREE.CylinderGeometry(1.15,1.3,.14,32),
+ material(0xc39531)
 );
+
 base.position.y=-.08;
 scene.add(base);
 
+/* Character rotation by touch */
 let targetRotation=0;
-let dragging=false,lastX=0;
+let dragging=false;
+let lastX=0;
+let lastY=0;
 
 renderer.domElement.addEventListener('pointerdown',e=>{
- dragging=true;lastX=e.clientX;
-});
-window.addEventListener('pointerup',()=>dragging=false);
-window.addEventListener('pointermove',e=>{
- if(!dragging)return;
- targetRotation+=(e.clientX-lastX)*.009;
+ dragging=true;
  lastX=e.clientX;
+ lastY=e.clientY;
 });
 
+window.addEventListener('pointerup',()=>{
+ dragging=false;
+});
+
+window.addEventListener('pointermove',e=>{
+ if(!dragging)return;
+
+ const delta=innerHeight>innerWidth
+  ? e.clientY-lastY
+  : e.clientX-lastX;
+
+ targetRotation+=delta*.009;
+
+ lastX=e.clientX;
+ lastY=e.clientY;
+});
+
+/* Game modes */
 document.querySelectorAll('[data-mode]').forEach(btn=>{
  btn.onclick=()=>{
-  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('[data-mode]').forEach(b=>{
+   b.classList.remove('active');
+  });
+
   btn.classList.add('active');
  };
 });
 
+/* Popup */
 function popup(title,desc){
  document.getElementById('title').textContent=title;
  document.getElementById('description').textContent=desc;
@@ -250,7 +412,9 @@ function popup(title,desc){
 }
 
 document.querySelectorAll('[data-name]').forEach(btn=>{
- btn.onclick=()=>popup(btn.dataset.name,'This feature is coming soon!');
+ btn.onclick=()=>{
+  popup(btn.dataset.name,'This feature is coming soon!');
+ };
 });
 
 document.getElementById('close').onclick=()=>{
@@ -259,25 +423,37 @@ document.getElementById('close').onclick=()=>{
 
 document.getElementById('start').onclick=()=>{
  const mode=document.querySelector('[data-mode].active').dataset.mode;
- popup('BATTLE ROYALE',mode+' selected. Battle arena is coming in the next update!');
+
+ popup(
+  'BATTLE ROYALE',
+  mode+' selected. Battle arena is coming in the next update!'
+ );
 };
 
+/* Animation */
 const clock=new THREE.Clock();
 
 function animate(){
  requestAnimationFrame(animate);
+
  const t=clock.getElapsedTime();
+
  player.rotation.y=targetRotation+Math.sin(t*.6)*.06;
  player.position.y=Math.sin(t*1.8)*.035;
+
  renderer.render(scene,camera);
 }
+
 animate();
 
+/* Resize */
 window.addEventListener('resize',()=>{
- camera.aspect=innerWidth/innerHeight;
+ camera.aspect=gameWidth()/gameHeight();
  camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
+
+ renderer.setSize(gameWidth(),gameHeight());
 });
 </script>
+
 </body>
 </html>
